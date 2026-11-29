@@ -102,7 +102,8 @@ namespace NetworkMonitor.Maui.Services
                     var resultProcessor = await _monitorPingProcessor.Init(new ProcessorInitObj());
                     result.Message += resultCmdProcessorFactory.Message + resultConnectProvider.Message + resultListener.Message + resultProcessor.Message;
                     result.Success = resultCmdProcessorFactory.Success && resultConnectProvider.Success && resultProcessor.Success && resultListener.Success;
-                    //result.Success = true;
+                    if (result.Success)
+                        await _monitorPingProcessor.RequestStartupHostConfigAsync();
                 }
                 catch (OperationCanceledException)
                 {
